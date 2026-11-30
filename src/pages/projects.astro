@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { ViewSwitcher } from '../components/ViewSwitcher';
 import { getCollection } from 'astro:content';
 
 const allProjects = await getCollection('projects');
@@ -12,8 +13,11 @@ const sortedProjects = allProjects.sort((a, b) => (a.data.order ?? 0) - (b.data.
       <h1 class="section-title">My recent work</h1>
       <p class="section-subtitle">Here are a few projects I've worked on recently</p>
     </header>
+
+    <ViewSwitcher client:load />
+
     <section class="section-content">
-      <section class="work">
+      <section class="work" id="work-section" data-view="cards">
         <ul class="work-list">
           {sortedProjects.map((project) => (
               <li class="work-item work-item--glass">
